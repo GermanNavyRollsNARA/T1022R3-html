@@ -1,0 +1,151 @@
+<html>
+    <head>
+        <style>
+            :root {
+              --commentary-font: 'Courier New', monospace;
+            }
+            .cbody {
+                font-family: var(--commentary-font, inherit);
+                font-weight: 800;
+                margin: 0;
+            }
+            .point-label {
+                display: inline-block;
+                padding: 2px 6px;
+                color: white;
+                font-family: 'IM Fell DW Pica';
+                white-space: nowrap;
+                text-shadow: 1px 1px 2px black;
+                border-radius: 3px;
+                pointer-events: none;
+            }
+            .point-label.page3 {
+                color: #ffd84d;
+            }
+            .u-popup {
+                font-family: "IM Fell DW Pica", serif;
+                font-size: 14px;
+                max-width: 220px;
+            }
+            .compareOption {
+                display: block;
+                margin: 8px 0;
+                cursor: pointer;
+            }
+            /* R3.html gives every input a width of 50px */
+            .compareOption input {
+                width: auto;
+                margin-right: 6px;
+            }
+        </style>
+    </head>
+    <body>
+        <div class="cbody">
+        <p>U-boat positions:</p>
+        <div id="map0004" data-init="initMap0004" style="height: 400px; width: 500px;"></div>
+
+        <label class="compareOption">
+            <input type="checkbox" id="compare0004">Compare with page 3 positions
+        </label>
+        <p>Red: page 4 (I. U-Flotilla). <span style="color: #ffd84d;">Yellow: page 3 (2nd U-Flotilla).</span></p>
+
+        <script>
+  function initMap0004(container) {
+    const map = L.map(container);
+    window.currentMapInstance = map;
+
+    L.tileLayer(
+      'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',
+      { maxZoom: 19, attribution: 'Tiles © Esri' }
+    ).addTo(map);
+    L.tileLayer(
+      'https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}',
+      { maxZoom: 19, attribution: 'Labels © Esri' }
+    ).addTo(map);
+
+    // Positions 1-7 in order. Page 4 assigns Group 1 boats.
+    const page4 = [
+      { boat: "U-5",  coords: [53.866667, 7.466667] },
+      { boat: "U-7",  coords: [54.000000, 7.425000] },
+      { boat: "U-8",  coords: [54.133333, 7.458333] },
+      { boat: "U-9",  coords: [54.258333, 7.633333] },
+      { boat: "U-10", coords: [54.358333, 7.691667] },
+      { boat: "U-15", coords: [54.433333, 7.875000] },
+      { boat: "U-17", coords: [54.475000, 8.100000] }
+    ];
+
+    const page3 = [
+      { boat: "U-21",       coords: [53.900000, 7.433333] },
+      { boat: "U-22",       coords: [54.033333, 7.416667] },
+      { boat: "U-20",       coords: [54.158333, 7.466667] },
+      { boat: "U-24",       coords: [54.275000, 7.566667] },
+      { boat: "Unassigned", coords: [54.366667, 7.708333] },
+      { boat: "Unassigned", coords: [54.433333, 7.883333] },
+      { boat: "Unassigned", coords: [54.475000, 8.100000] }
+    ];
+
+    // Distance between the two orders for the same position number
+    function difference(i) {
+      const miles = map.distance(page3[i].coords, page4[i].coords) / 1852;
+      return miles < 0.05 ? "Same on both pages" : miles.toFixed(1) + " nautical miles apart";
+    }
+
+    function buildLayer(stations, pageNumber, color, labelClass, labelAnchor) {
+      const layer = L.layerGroup();
+
+      L.geodesic(stations.map(s => s.coords), {
+        weight: 3,
+        opacity: 0.9,
+        dashArray: '6 10',
+        color: color
+      }).addTo(layer);
+
+      stations.forEach((station, i) => {
+        L.circleMarker(station.coords, {
+          radius: 5,
+          color: 'white',
+          weight: 1,
+          fillColor: color,
+          fillOpacity: 1
+        })
+          .bindPopup(
+            `Page ${pageNumber}, position ${i + 1}: ${station.boat}<br>${difference(i)}`,
+            { className: 'u-popup' }
+          )
+          .addTo(layer);
+
+        L.marker(station.coords, {
+          interactive: false,
+          icon: L.divIcon({
+            className: labelClass,
+            html: station.boat === "Unassigned" ? String(i + 1) : station.boat,
+            iconAnchor: labelAnchor
+          })
+        }).addTo(layer);
+      });
+
+      return layer;
+    }
+
+    // Page 4 labels sit left of their points, page 3 labels right
+    const page4Layer = buildLayer(page4, 4, 'red', 'point-label', [44, 10]);
+    const page3Layer = buildLayer(page3, 3, '#ffd84d', 'point-label page3', [-6, 10]);
+
+    page4Layer.addTo(map);
+    map.fitBounds(L.latLngBounds(page4.concat(page3).map(s => s.coords)), { padding: [30, 30] });
+
+    const checkbox = document.getElementById("compare0004");
+    function showComparison() {
+      if (checkbox.checked) {
+        page3Layer.addTo(map);
+      } else {
+        page3Layer.remove();
+      }
+    }
+    checkbox.addEventListener("change", showComparison);
+    showComparison();
+  }
+        </script>
+        </div>
+    </body>
+</html>

@@ -1,5 +1,6 @@
 <html>
     <head>
+      
         <style>
             :root {
               --commentary-font: 'Courier New', monospace;
@@ -45,19 +46,31 @@
     </head>
     <body>
         <div class="cbody">
-        <p>This copy of an order is repeated for each U-boat throughout the roll.</p>
+        <p>This is a copy of the order, made on 13 Apr 1918.</p>
 
         <p>The date of this document, 2 August 1914, shows that it was drafted when Britain had not yet joined the war 
             (they declared war on 4 August, after Germany attacked Belgium). The French and Russians had mobilized
-            before Germany, but Germany apparently declared war on them before vice versa. The German imperial government
+            before Germany, but Germany declared war first, on Russia on 1 Aug and France on 3 Aug. The German imperial government
             wanted Britain to stay neutral, and not harming British ships was a means to that end. The German government
             sent Belgium an ultimatum on 2 August, telling them to let the German Army pass through Belgium on the way to France. 
         </p>
 
         <p>U-boat positions:</p>
         <div id="map0003" data-init="initMap0003" style="height: 400px; width: 500px;"></div>
+        
+        <p>S.100 is the name of a German torpedo-boat (destroyer). She was to lay positions 1 and 2, probably
+          by dropping anchor buoys at those positions for the future reference of U-21 and 22. These positions
+          were at the south-western end of the line and closest the main shipping lanes; it was important that the U-boats
+          take up the right positions and possibly that the positions be clearly visible to the friendly side. U-boats are 
+          rather hard to spot even if surfaced, not to mention worsened visibility conditions
+          such as fog, darkness, or rain. Without GPS, radar, or other modern position-keeping methods,
+          U-boats needed their anchor buoys as references by which to keep their position, as doing so
+          would be hard in the shifting waters of the the German Bight.
+        </p>
 
+        <p>Stettin is the light cruiser in which the commander of the Second U-boat-half-flotilla hung his flag at this time. The order appears to assign her to the Hogstean buoy.</p>
 
+        <p>Otto Feldmann was the comander of the 2nd U-Flotilla.</p>
         <script>
   // Initialize map
   function initMap0003(container) {
@@ -101,19 +114,19 @@ const positionIcon = L.icon({
 
   // Coordinate list
 const stations = [
-  { name: "U-21",  coords: [53.866667, 7.466667] },
-  { name: "U-22",  coords: [54.000000, 7.425000] },
-  { name: "U-29",  coords: [54.133333, 7.458333] },
-  { name: "U-24",  coords: [54.258333, 7.633333] },
-  { name: "Position 5, Unassigned", coords: [54.358333, 7.691667] },
-  { name: "Position 5, Unassigned", coords: [54.433333, 7.875000] },
-  { name: "Position 5, Unassigned", coords: [54.475000, 8.100000] }
+  { name: "U-21",  coords: [53.900000, 7.433333] },
+  { name: "U-22",  coords: [54.033333, 7.416667] },
+  { name: "U-20",  coords: [54.158333, 7.466667] },
+  { name: "U-24",  coords: [54.275000, 7.566667] },
+  { name: "Position 5, Unassigned", coords: [54.366667, 7.708333] },
+  { name: "Position 6, Unassigned", coords: [54.433333, 7.883333] },
+  { name: "Position 7, Unassigned", coords: [54.475000, 8.100000] }
 ];
 
 const popupInfo = {
   "U-21": "To be laid down by S-100",
   "U-22": "To be laid down by S-100",
-  "U-29": "To be taken up independently",
+  "U-20": "To be taken up independently",
   "U-24": "To be taken up independently"
 };
 
