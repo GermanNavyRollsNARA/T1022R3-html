@@ -45,10 +45,30 @@
         <div id="map0004" data-init="initMap0004" style="height: 400px; width: 500px;"></div>
 
         <label class="compareOption">
-            <input type="checkbox" id="compare0004">Compare with page 3 positions
+            <input type="checkbox" id="group0004">Show Group 2 (5 Aug) instead of Group 1 (4 Aug)
         </label>
-        <p>Red: page 4 (I. U-Flotilla). <span style="color: #ffd84d;">Yellow: page 3 (2nd U-Flotilla).</span></p>
+        <label class="compareOption">
+            <input type="checkbox" id="compare0004">Compare with page 3 positions. 
+        </label>
+        <p>Red: page 4, <span id="groupDay0004">4 Aug (Group 1)</span>. <span style="color: #ffd84d;">Yellow: page 3 (2nd U-Flotilla).</span></p>
+        <p id="groupNote0004"></p>
 
+        <p>Note the deployment scheme of this and the previous and succeeding page. 
+        Units of II U-Flotilla was to deploy on 3rd Aug, and two groups of mixed 1st and 2nd. on the 4th and 5th. V E Tarrant places U-13 and U-16 
+        in II Half-Flotilla of I U-boat Flotilla. But the indexing of the PGs put U-13 in the "Second Flotilla" and 
+        U-16 in the first. Otherwise, the 5th August group is synononomous with I Half-Flotilla. The 4th Aug group are the entirety of the 1st Half-Flotilla, plus 
+        U-15 and 17 of the 2nd Half-Flotilla. U-14 and U-18 are both from the II Half-flotilla. 
+        </p>
+        
+        <p>The distribution of boats here is provisional. See the next page for further changes by Bauer.</p>
+
+        <p>U-boats are rather hard to spot even if surfaced, not to mention worsened visibility conditions such as fog, darkness, or rain. Without GPS, radar, or other modern position-keeping methods, U-boats needed their anchor buoys as references by which to keep their position, as doing so would be hard in the shifting waters of the the German Bight.</p>
+
+        <p>D 5 was a torpedoboat.</p>
+
+        <p><em>Stettin</em> was the light cruiser flagship of II U-boat Flotilla.</p>
+
+        <p><em>Hamburg</em> was the cruiser flagship of I U-boat Flotilla</p>
         <script>
   function initMap0004(container) {
     const map = L.map(container);
@@ -64,7 +84,7 @@
     ).addTo(map);
 
     // Positions 1-7 in order. Page 4 assigns Group 1 boats.
-    const page4 = [
+    const group1 = [
       { boat: "U-5",  coords: [53.866667, 7.466667] },
       { boat: "U-7",  coords: [54.000000, 7.425000] },
       { boat: "U-8",  coords: [54.133333, 7.458333] },
@@ -73,6 +93,10 @@
       { boat: "U-15", coords: [54.433333, 7.875000] },
       { boat: "U-17", coords: [54.475000, 8.100000] }
     ];
+
+    // Group 2 uses the same positions, but page 4 leaves it to the
+    // Chief of the II. U-Flotilla to say which boat takes which
+    const group2 = group1.map(s => ({ boat: "Unassigned", coords: s.coords }));
 
     const page3 = [
       { boat: "U-21",       coords: [53.900000, 7.433333] },
@@ -86,7 +110,7 @@
 
     // Distance between the two orders for the same position number
     function difference(i) {
-      const miles = map.distance(page3[i].coords, page4[i].coords) / 1852;
+      const miles = map.distance(page3[i].coords, group1[i].coords) / 1852;
       return miles < 0.05 ? "Same on both pages" : miles.toFixed(1) + " nautical miles apart";
     }
 
@@ -128,11 +152,11 @@
     }
 
     // Page 4 labels sit left of their points, page 3 labels right
-    const page4Layer = buildLayer(page4, 4, 'red', 'point-label', [44, 10]);
+    const group1Layer = buildLayer(group1, 4, 'red', 'point-label', [44, 10]);
+    const group2Layer = buildLayer(group2, 4, 'red', 'point-label', [44, 10]);
     const page3Layer = buildLayer(page3, 3, '#ffd84d', 'point-label page3', [-6, 10]);
 
-    page4Layer.addTo(map);
-    map.fitBounds(L.latLngBounds(page4.concat(page3).map(s => s.coords)), { padding: [30, 30] });
+    map.fitBounds(L.latLngBounds(group1.concat(page3).map(s => s.coords)), { padding: [30, 30] });
 
     const checkbox = document.getElementById("compare0004");
     function showComparison() {
@@ -144,6 +168,21 @@
     }
     checkbox.addEventListener("change", showComparison);
     showComparison();
+
+    const groupCheckbox = document.getElementById("group0004");
+    function showGroup() {
+      const second = groupCheckbox.checked;
+      (second ? group1Layer : group2Layer).remove();
+      (second ? group2Layer : group1Layer).addTo(map);
+
+      document.getElementById("groupDay0004").textContent =
+        second ? "5 Aug (Group 2)" : "4 Aug (Group 1)";
+      document.getElementById("groupNote0004").textContent = second
+        ? "Group 2: U-19, 20, 21, 22, 24, 13, 16 (reserve U-18). Page 4 does not give each boat a position, so the points are numbered."
+        : "Group 1 reserve: U-14.";
+    }
+    groupCheckbox.addEventListener("change", showGroup);
+    showGroup();
   }
         </script>
         </div>

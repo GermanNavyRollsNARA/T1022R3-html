@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IM+Fell+DW+Pica:ital@0;1&display=swap" rel="stylesheet">
+<style>
+    :root {
+        --transcription-font: 'IM Fell DW Pica', serif;
+        --handwritten-font: 'Indie Flower', cursive;
+    }
+    main {
+        font-family: var(--transcription-font);
+        padding: 20px;
+
+    }
+    .rightText {
+        text-align: right;
+        position: absolute;
+        right: 100px;
+    }
+    .doubleUnderline {
+        position: relative;
+        display: inline-block;
+        text-align: center;
+        margin-right: 50px;
+        margin-left: auto;
+        overflow: visible;
+    }
+    .double-underline::after,
+    .doubleUnderline::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        width: 100%;
+        height: 2px;
+        background: black;
+        margin: 0;
+    }
+    .doubleUnderline::before {
+        bottom: 0;
+    }
+    .double-underline::after {
+        bottom: -3px;
+    }
+    .center {
+        align-items: center;
+        text-align: center;
+        width: 100%;
+        margin: 20px 0;
+    }
+    .underline {
+        text-decoration: underline;
+    }
+    .hangdent {
+        padding: 3em;
+    }
+    p {
+        padding-bottom: 0;
+        margin-bottom: 0;
+        margin-top: 0;
+        padding-top: 0;
+    }
+    .rightText1 {
+        padding-left: 850px;
+    }
+    ol {
+        margin-bottom: 0;
+    }
+    .margin {
+        margin-top: 10px;
+    }
+    .numeric {
+        list-style: decimal;
+    }
+    .alpha {
+        list-style: lower-alpha;
+    }
+    .numeric > li::marker {
+        content: counter(list-item, numeric) ".)";
+    }
+    .alpha > li::marker {
+        content: counter(list-item, lower-alpha) ")";
+    }
+    li {
+      padding-left: .5rem;
+    }
+    .lettered li {
+        margin-top: 0;
+        padding-top: 0;
+    }
+    .rightText2 {
+        padding-left: 170px;
+        padding-top: 10px;
+    }
+    .rightText3 {
+        padding-left: 300px;
+    }
+    .sig {
+        font-size: larger;
+    }
+
+    /* Document-specific additions */
+    .strikethrough {
+        text-decoration: line-through;
+    }
+    .handwritten {
+        font-family: var(--handwritten-font);
+    }
+    .illeg {
+        font-size: smaller;
+        opacity: 0.7;
+    }
+    table.courses {
+        padding-left: 170px;
+        border-collapse: collapse;
+        font-family: 'IM Fell DW Pica';
+        font-style: italic;
+        line-height: 1.4;
+    }
+    table.courses td {
+        padding: 0 20px 0 0;
+        white-space: nowrap;
+        vertical-align: top;
+    }
+    .dist-gap {
+        padding-top: 8px;
+    }
+    .bullet {
+        margin-left: -10px;
+        padding-right: 4px;
+    }
+</style>
+</head>
+<body>
+<main>
+
+    <!-- COPY -->
+    <div class="center">
+        <span class="underline">Copy.</span>
+    </div>
+
+    <!-- HEADER -->
+    <div>
+        <span>1st U-[Boat] Flotilla.&nbsp;&nbsp;&nbsp;&nbsp; Gg. 13 K.</span>
+        <span class="rightText">North Sea, 5 Aug [19]14.</span>
+    </div>
+
+    <!-- TITLE -->
+    <div class="center margin">
+        <span class="underline">Operational Order No.1.</span>
+    </div>
+
+    <ol class="numeric">
+        <li><span class="underline">Intelligence on the enemy:</span> will be discussed orally.</LI>
+        <li><span class="underline">Mission:</span> Attack on an English main fleet presumed to be in the North Sea,
+        attack on all large cruisers encountered, and on small cruisers
+        insofar as there is a favourable opportunity to fire on the latter. On
+        the return passage attack everything, damage the enemy by every means.</li>
+        <li><span class="underline">Execution:</span></li>
+        <ol class="alpha">
+            <li> <span class="underline"> U-boats:</span> Departure 6 Aug [19]14, beginning at 3:30 a.m. In the event of postponement
+            owing to unfavourable weather, a W/T [wireless] order will follow. For the station lines
+            and the courses of the flank boats see sketch. Distance between boats on
+            the station lines 7 nautical miles; order of the boats from the east is: U-13, 14,
+            15, 16, 17, 18, 9, 8, 7, 5. Departure in order from the west. U-5
+            therefore begins.
+            <p>Courses of the U-boats to Station Line I:</p>
+            <table class="courses">
+        <tr>
+            <td>I.</td>
+            <td>U.<span class="strikethrough">13</span><span class="handwritten"> 7</span>.</td>
+            <td>330°</td>
+            <td>magnetic</td>
+        </tr>
+        <tr>
+            <td>II.</td>
+            <td>U.14.</td>
+            <td>326°</td>
+            <td>"</td>
+        </tr>
+        <tr>
+            <td>III.</td>
+            <td>U.15.</td>
+            <td>322°</td>
+            <td>"</td>
+        </tr>
+        <tr>
+            <td>IV.</td>
+            <td>U.16.</td>
+            <td>318°</td>
+            <td>"</td>
+        </tr>
+        <tr>
+            <td>V.</td>
+            <td>U.17.</td>
+            <td>315°</td>
+            <td>"</td>
+            <td><span class="handwritten illeg">[illeg.]</span></td>
+        </tr>
+        <tr>
+            <td>VI.</td>
+            <td>U.18.</td>
+            <td>311.5°</td>
+            <td>"</td>
+        </tr>
+        <tr>
+            <td>VII.</td>
+            <td>U.9.</td>
+            <td>308°</td>
+            <td>"</td>
+        </tr>
+        <tr>
+            <td>VIII.</td>
+            <td>U.8.</td>
+            <td>305.5°</td>
+            <td>"</td>
+        </tr>
+        <tr>
+            <td>IX.</td>
+            <td>U.<span class="strikethrough">7</span><span class="handwritten"> 13</span>.</td>
+            <td>303°</td>
+            <td>"</td>
+        </tr>
+        <tr>
+            <td>X.</td>
+            <td>U.5.</td>
+            <td>301°</td>
+            <td>"</td>
+        </tr>
+            </table>
+            <p>General course after passing Station Line I — 343.5° magnetic.
+            For instructions on the outward and return passage see annex: timetable.</p>
+            </li>
+            <li> <span class="underline">Cruisers:</span> Hamburg and Stettin cover the departure of the U-boats
+            from the South Harbour. When Hamburg advances, reconnaissance is carried out on the courses
+            shown in the sketch. Give grid-square signals on sighted vessels
+            to <span class="strikethrough">[illeg.]</span> U-boats. Extent of the cruisers' advance
+            at their own discretion. On no account are the cruisers to drive back the
+            enemy's countermeasures. Rather, an attempt is to be made
+            to draw the forces in the direction of Heligoland, so that
+            they pass the U-boats as quickly as possible.</li>
+            <li> <span class="underline"> Leader boats:</span> <abbr title="Latin perge perge, 'continued elsewhere'">pp.</abbr></p>
+    </ol>
+    <li class="section-gap"> <span class="underline">W/T instructions:</span> U-boats are not to use wireless, so as not to give themselves away;
+    only on the 4th day at 1 a.m. on Station Line 3, according to oral instructions.</li>
+
+    <li><span class="underline">Instructions concerning the torpedo arm:</span>
+    <p>Fit net cutters.</p>
+    </li>
+    <li><span class="underline">Conduct in fog:</span> carry out the mission.</li>
+    <li><span class="underline">Rendezvous:</span> Heligoland.</li>
+
+    <p class="rightText3 margin">Signed: Bauer.</p>
+
+    <!-- DISTRIBUTION -->
+    <div class="dist-gap">
+        <p class="hangdent">To Hamburg, Stettin, I. and II. U-Half-Flotillas and all U-boats of the 1st U-Flotilla except<br> U-10.</p>
+        <p class="center">Prepared by: <span class="sig handwritten">Kruppk<span class="illeg">(?a/?da)</span>.</span></p>
+        <p class="center">Sergeant.</p>
+    </div>
+
+</main>
+</body>
+</html>

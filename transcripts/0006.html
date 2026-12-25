@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IM+Fell+DW+Pica:ital@0;1&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Comic+Relief&family=Indie+Flower&display=swap" rel="stylesheet">
+
+<style>
+    :root {
+        --transcription-font: 'IM Fell DW Pica', serif;
+        --handwritten-font: 'Indie Flower', cursive;
+    }
+    main {
+        font-family: var(--transcription-font);
+        padding: 20px;
+
+    }
+    .rightText {
+        text-align: right;
+        position: absolute;
+        right: 100px;
+    }
+    .doubleUnderline {
+        position: relative;
+        display: inline-block;
+        text-align: center;
+        margin-right: 50px;
+        margin-left: auto;
+        overflow: visible;
+    }
+    .double-underline::after,
+    .doubleUnderline::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        width: 100%;
+        height: 2px;
+        background: black;
+        margin: 0;
+    }
+    .doubleUnderline::before {
+        bottom: 0;
+    }
+    .double-underline::after {
+        bottom: -3px;
+    }
+    .center {
+        align-items: center;
+        text-align: center;
+        width: 100%;
+        margin: 20px 0;
+    }
+    .underline {
+        text-decoration: underline;
+    }
+    .hangdent {
+        padding: 3em;
+    }
+    p {
+        padding-bottom: 0;
+        margin-bottom: 0;
+        margin-top: 0;
+        padding-top: 0;
+    }
+    .rightText1 {
+        padding-left: 850px;
+    }
+    ol {
+        margin-bottom: 0;
+    }
+    .margin {
+        margin-top: 10px;
+    }
+    .numeric {
+        list-style: decimal;
+    }
+    .alpha {
+        list-style: lower-alpha;
+    }
+    .numeric > li::marker {
+        content: counter(list-item, numeric) ".)";
+    }
+    .alpha > li::marker {
+        content: counter(list-item, lower-alpha) ")";
+    }
+    li {
+      padding-left: .5rem;
+    }
+    .lettered li {
+        margin-top: 0;
+        padding-top: 0;
+    }
+    .rightText2 {
+        padding-left: 170px;
+        padding-top: 10px;
+    }
+    .rightText3 {
+        padding-left: 300px;
+    }
+    .sig {
+        font-size: larger;
+    }
+
+    /* Document-specific additions */
+    .strikethrough {
+        text-decoration: line-through;
+    }
+    .handwritten {
+        font-family: var(--handwritten-font);
+    }
+    .illeg {
+        font-size: smaller;
+        opacity: 0.7;
+    }
+    table.courses {
+        padding-left: 170px;
+        border-collapse: collapse;
+        font-family: 'IM Fell DW Pica';
+        font-style: italic;
+        line-height: 1.4;
+    }
+    table.courses td {
+        padding: 0 20px 0 0;
+        white-space: nowrap;
+        vertical-align: top;
+    }
+    .dist-gap {
+        padding-top: 8px;
+    }
+    .bullet {
+        margin-left: -10px;
+        padding-right: 4px;
+    }
+</style>
+</head>
+<body>
+<main>
+
+    <!-- ABSCHRIFT -->
+    <div class="center">
+        <span class="underline">Abschrift.</span>
+    </div>
+
+    <!-- HEADER -->
+    <div>
+        <span>I. U-Flottille.&nbsp;&nbsp;&nbsp;&nbsp; Gg. 13 K.</span>
+        <span class="rightText">Nordsee, den 5.8.14.</span>
+    </div>
+
+    <!-- TITLE -->
+    <div class="center margin">
+        <span class="underline">Operationsbefehl No.1.</span>
+    </div>
+
+    <ol class="numeric">
+        <li><span class="underline">Nachrichten vom Feind:</span> wird mündlich besprochen.</LI>
+        <li><span class="underline">Aufgabe:</span> Angriff auf ein in der Nordsee vermutetes englisches Gros,
+        Angriff auf alle angetroffenen grossen Kreuzer und kleine Kreuzer,
+        sofern sie bei diesen letzteren günstige Schussgelegenheit. Auf
+        dem Rückmarsch alles angreifen, Gegner mit allen Mitteln schädigen.</li>
+        <li><span class="underline">Durchführung:</span></li>
+        <ol class="alpha">
+            <li> <span class="underline"> U-Boote:</span> Auslaufen 6.8.14. um 3,30 Vm. beginnend. Bei Verschiebung
+            infolge ungünstigen Wetters erfolgt F.T. Befehl. Standlinien
+            und Kurse der Flügelboote siehe Skizze. Abstände der Boote auf
+            den Standlinien 7 sm, Reihenfolge der Boote von O ist: U.13,14,
+            15,16,17,18,9,8,7,5. Auslaufen in der Reihenfolge von W. U.5.
+            beginnt also.
+            <p>Kurse der U-Boote bis zur Standlinie I:</p>
+            <table class="courses">
+        <tr>
+            <td>I.</td>
+            <td>U.<span class="strikethrough">13</span><span class="handwritten"> 7</span>.</td>
+            <td>330°</td>
+            <td>missw.</td>
+        </tr>
+        <tr>
+            <td>II.</td>
+            <td>U.14.</td>
+            <td>326°</td>
+            <td>"</td>
+        </tr>
+        <tr>
+            <td>III.</td>
+            <td>U.15.</td>
+            <td>322°</td>
+            <td>"</td>
+        </tr>
+        <tr>
+            <td>IV.</td>
+            <td>U.16.</td>
+            <td>318°</td>
+            <td>"</td>
+        </tr>
+        <tr>
+            <td>V.</td>
+            <td>U.17.</td>
+            <td>315°</td>
+            <td>"</td>
+            <td><span class="handwritten illeg">gewechselt Kr./</span></td>
+        </tr>
+        <tr>
+            <td>VI.</td>
+            <td>U.18.</td>
+            <td>311,5°</td>
+            <td>"</td>
+        </tr>
+        <tr>
+            <td>VII.</td>
+            <td>U.9.</td>
+            <td>308°</td>
+            <td>"</td>
+        </tr>
+        <tr>
+            <td>VIII.</td>
+            <td>U.8.</td>
+            <td>305,5°</td>
+            <td>"</td>
+        </tr>
+        <tr>
+            <td>IX.</td>
+            <td>U.<span class="strikethrough">7</span><span class="handwritten"> 13</span>.</td>
+            <td>303°</td>
+            <td>"</td>
+        </tr>
+        <tr>
+            <td>X.</td>
+            <td>U.5.</td>
+            <td>301°</td>
+            <td>"</td>
+        </tr>
+            </table>
+            <p>Generalkurs nach Passieren der Standlinie I — 343,5° mw.
+            Bestimmungen für den Vor- und Rückmarsch siehe Anlage Zeiteinteilung.</p>
+            </li>
+            <li> <span class="underline">Kreuzer:</span> Hamburg und Stettin decken das Auslaufen der U-Boote
+            aus dem Südhafen. Auf Vorgang von Hamburg wird auf den Kursen
+            der Skizze aufgeklärt. Quadratsignale über gesichtete Fahrzeuge
+            <span class="strikethrough">[illeg.]</span> U-Boote geben. Ausdehnung des Vorstosses der Kreuzer
+            nach eigenem Ermessen. Keinesfalls sollen die Kreuzer die
+            feindliche Gegenwirkung zurückdrängen. Vielmehr ist zu versuchen
+            die Streitkräfte in der Richtung auf Helgoland zu ziehen, damit
+            sie möglichst schnell von den U-Booten passiert werden.</li>
+            <li> <span class="underline"> Führerboote:</span> pp</p>
+        </ol>
+    <li class="section-gap"> <span class="underline">F.T.-Bestimmungen:</span> U-Boote keine F.T. benutzen, um sich nicht zu verraten;
+    nur am 4. Tage 1 Uhr Vorm. auf Standlinie 3 gem. mündlicher Anweisung.</li>
+
+    <li><span class="underline">Bestimmungen über die Torp. Waffe:</span>
+    <p>Netzscheren aufsetzen.</p>
+    </li>
+    <li><span class="underline">Verhalten bei Nebel:</span> Aufgabe durchführen.</li>
+    <li><span class="underline">Sammelplatz:</span> Helgoland.</li>
+    </ol>
+    <p class="rightText3 margin">gez. Bauer.</p>
+
+    <!-- DISTRIBUTION -->
+    <div class="dist-gap">
+        <p class="distList">An Hamburg, Stettin, I., II. U-Halbfl. und alle U-Boote der I.U.Fl. ausser<br> U-10</p>
+        <p class="center">gefertigt: <span class="sig handwritten">Kruppk<span class="illeg">(?a/?da)</span>.</span></p>
+        <p class="center">Feldw.</p>
+    </div>
+
+</main>
+</body>
+</html>

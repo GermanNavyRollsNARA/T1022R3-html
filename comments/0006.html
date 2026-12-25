@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html>
+    <head>
+
+    </head>
+    <body>
+        <p>We see here the U-boat doctrine of the German Navy in its original form: using their own cruisers to bait 
+        in the Royal Navy to their U-boat line.</p>
+        <p>Net cutters were fitted to the torpedoes, to get through the anti-torpedo nets that large warships could hang out when stationary.</p>
+        </p>
+        <p><em>Stettin</em> is the light cruiser flagship of II U-boat Flotilla.</p>
+        <p><em>Hamburg</em> was the cruiser flagship of I U-boat Flotilla</p>
+
+        <style>
+            .point-label.boat {
+                display: inline-block;
+                color: white;
+                font-family: 'IM Fell DW Pica';
+                white-space: nowrap;
+                text-shadow: 1px 1px 2px black;
+                background: none;
+                border: none;
+            }
+        </style>
+        <p>The sortie of 6 August 1914:</p>
+        <div id="map0006" data-init="initMap0006" style="height: 500px; width: 500px;"></div>
+        <p>This is a reconstruction. Page 6 gives magnetic courses, and they have been converted assuming a
+        variation of 12&deg; West (an estimate for 1914). The sketch showing the station lines is not used here:
+        Station Line I is inferred from the courses and the 7-mile spacing, which fit a line at right angles to
+        the general course about 92 nautical miles out from Heligoland. The tracks end at 59&deg; N, the
+        approximate limit given in the war diary extract on page 9.</p>
+
+        <script>
+  function initMap0006(container) {
+    const map = L.map(container);
+    window.currentMapInstance = map;
+
+    L.tileLayer(
+      'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',
+      { maxZoom: 19, attribution: 'Tiles © Esri' }
+    ).addTo(map);
+    L.tileLayer(
+      'https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}',
+      { maxZoom: 19, attribution: 'Labels © Esri' }
+    ).addTo(map);
+
+    const variation = -12;          // degrees; West is negative
+    const generalCourse = 343.5;    // magnetic
+    const lineDistance = 92;        // nautical miles from Heligoland to Station Line I
+    const heligoland = [54.18, 7.89];
+    const rad = d => d * Math.PI / 180;
+
+    // Point reached from start on a constant compass course (rhumb line)
+    function sail(start, trueCourse, miles) {
+      const lat1 = rad(start[0]);
+      const lat2 = lat1 + rad(miles / 60) * Math.cos(rad(trueCourse));
+      const stretch = Math.log(Math.tan(Math.PI / 4 + lat2 / 2) / Math.tan(Math.PI / 4 + lat1 / 2));
+      const q = Math.abs(stretch) > 1e-10 ? (lat2 - lat1) / stretch : Math.cos(lat1);
+      const lon = start[1] + (miles / 60) * Math.sin(rad(trueCourse)) / q;
+      return [lat2 * 180 / Math.PI, lon];
+    }
+
+    // East to west, with U-7 and U-13 swapped as corrected by hand
+    const boats = [
+      ["U-7", 330], ["U-14", 326], ["U-15", 322], ["U-16", 318], ["U-17", 315],
+      ["U-18", 311.5], ["U-9", 308], ["U-8", 305.5], ["U-13", 303], ["U-5", 301]
+    ];
+    const notes = {
+      "U-5": "Turned back with engine damage after about 225 nautical miles",
+      "U-13": "Did not return",
+      "U-15": "Did not return"
+    };
+
+    const trueGeneral = generalCourse + variation;
+    const linePoints = [];
+    const allPoints = [heligoland];
+
+    boats.forEach(([name, course]) => {
+      const toLine = lineDistance / Math.cos(rad(generalCourse - course));
+      const atLine = sail(heligoland, course + variation, toLine);
+      const toNorth = (59 - atLine[0]) * 60 / Math.cos(rad(trueGeneral));
+      const end = sail(atLine, trueGeneral, toNorth);
+      linePoints.push(atLine);
+      allPoints.push(atLine, end);
+
+      const lost = name === "U-13" || name === "U-15";
+      const text = `<b>${name}</b><br>${course}° magnetic (${course + variation}° true) to Station Line I` +
+        (notes[name] ? `<br>${notes[name]}` : "");
+
+      L.polyline([heligoland, atLine, end], {
+        weight: 2,
+        color: lost ? '#ffd84d' : 'red'
+      }).bindPopup(text).addTo(map);
+
+      L.marker(end, {
+        interactive: false,
+        icon: L.divIcon({ className: 'point-label boat', html: name.replace("U-", ""), iconAnchor: [6, 18] })
+      }).addTo(map);
+
+      if (name === "U-5") {
+        L.circleMarker(sail(atLine, trueGeneral, 225 - toLine), { radius: 5, color: 'white', fillColor: 'red', fillOpacity: 1 })
+          .bindPopup("U-5 turned back about here").addTo(map);
+      }
+    });
+
+    L.polyline(linePoints, { weight: 3, color: 'white', dashArray: '6 8' })
+      .bindPopup("Station Line I (inferred)").addTo(map);
+    L.circleMarker(heligoland, { radius: 6, color: 'white', fillColor: 'black', fillOpacity: 1 })
+      .bindPopup("Heligoland").addTo(map);
+
+    map.fitBounds(L.latLngBounds(allPoints), { padding: [20, 20] });
+  }
+        </script>
+    </body>
+</html>
