@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <style>
+    :root {
+      --transcription-font: 'IM Fell DW Pica', serif
+    }
+    .p8 {
+        font-family: var(--transcription-font);
+        padding: 20px;
+        font-weight: 600;
+    }
+    .p8 p {
+        margin: 0;
+    }
+    .p8 .heading {
+        text-align: center;
+        margin-bottom: 20px;
+    }
+    .p8 .entry {
+        display: flex;
+        gap: 40px;
+    }
+    .p8 .date {
+        flex: 0 0 90px;
+    }
+    .p8 .roman {
+        text-decoration: underline;
+    }
+    .p8 .underline {
+        text-decoration: underline;
+    }
+    .p8 .sender {
+        margin: 20px 0 0 55%;
+    }
+    </style>
+</head>
+<body>
+  <main class="p8">
+
+    <div class="heading">
+      <p>Auszug</p>
+      <p>aus dem K.T.B. der U.I.</p>
+    </div>
+
+    <div class="entry">
+      <p class="date">Sonntag<br>16.<span class="roman">VIII</span>.14.</p>
+      <p>Nach einem Telegramm der I.<br>
+      U-Flottille aus Wilhelmshaven<br>
+      sind <span class="underline">U 13</span> u. U 15 von einer<br>
+      Fernunternehmung, die am<br>
+      11.<span class="roman">VIII</span>. beendet sein sollte, bisher<br>
+      nicht zurückgekehrt und haben<br>
+      demnach als vermißt zu<br>
+      gelten.</p>
+    </div>
+
+    <p class="sender">gez. Nordmann.</p>
+
+  </main>
+</body>
+</html>

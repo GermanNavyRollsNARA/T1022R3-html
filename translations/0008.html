@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <style>
+    :root {
+      --transcription-font: 'IM Fell DW Pica', serif
+    }
+    .p8 {
+        font-family: var(--transcription-font);
+        padding: 20px;
+        font-weight: 600;
+    }
+    .p8 p {
+        margin: 0;
+    }
+    .p8 .heading {
+        text-align: center;
+        margin-bottom: 20px;
+    }
+    .p8 .entry {
+        display: flex;
+        gap: 40px;
+    }
+    .p8 .date {
+        flex: 0 0 90px;
+    }
+    .p8 .roman {
+        text-decoration: underline;
+    }
+    .p8 .underline {
+        text-decoration: underline;
+    }
+    .p8 .sender {
+        margin: 20px 0 0 55%;
+    }
+    </style>
+</head>
+<body>
+  <main class="p8">
+
+    <div class="heading">
+      <p>Extract</p>
+      <p>from the <abbr title="Kriegstagebuch">war diary</abbr> of the <abbr title="U-Boot-Inspektion, U-boat Inspectorate">U.I.</abbr></p>
+    </div>
+
+    <div class="entry">
+      <p class="date">Sunday<br>16.<span class="roman">VIII</span>.14.</p>
+      <p>According to a telegram from the 1st<br>
+      U-Flotilla in Wilhelmshaven,<br>
+      <span class="underline">U 13</span> and U 15 have so far not<br>
+      returned from a long-range<br>
+      operation that should have ended<br>
+      on 11 <span class="roman">VIII</span>, and are<br>
+      accordingly to be regarded as<br>
+      missing.</p>
+    </div>
+
+    <p class="sender">Signed: Nordmann.</p>
+
+  </main>
+</body>
+</html>
