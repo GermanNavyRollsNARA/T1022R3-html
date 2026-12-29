@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <style>
+    :root {
+      --transcription-font: 'IM Fell DW Pica', serif
+    }
+    .p11 {
+        font-family: var(--transcription-font);
+        padding: 20px;
+        font-weight: 600;
+        text-align: center;
+    }
+    .p11 p {
+        margin: 10px 0;
+    }
+    .p11 .secret {
+        display: inline-block;
+        font-family: 'UnifrakturCook', serif;
+        border-bottom: 4px double black;
+    }
+    .p11 .spaced {
+        letter-spacing: 0.5rem;
+    }
+    .p11 .dates {
+        margin-left: 40%;
+        text-align: left;
+    }
+    .p11 .enclosures {
+        text-align: left;
+        padding-left: 6em;
+        text-indent: -6em;
+    }
+    </style>
+</head>
+<body>
+  <main class="p11">
+
+    <p><span class="secret">Ganz Geheim!</span></p>
+
+    <p class="spaced">Kriegstagebuch</p>
+    <p>der</p>
+    <p>I. Minensuchdivision</p>
+    <p>Chef Korvettenkapitän <span class="spaced">Bobsien</span></p>
+
+    <div class="dates">
+      <p>Angefangen: 1. November 1914</p>
+      <p>Beendet: &nbsp; 14. November 1914.</p>
+    </div>
+
+    <p class="enclosures">Anlagen: 1 Heft Abschriften der Funksprüche und<br>
+    Befehle.</p>
+
+  </main>
+</body>
+</html>

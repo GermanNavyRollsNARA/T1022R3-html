@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <style>
+    :root {
+      --transcription-font: 'IM Fell DW Pica', serif
+    }
+    .p11 {
+        font-family: var(--transcription-font);
+        padding: 20px;
+        font-weight: 600;
+        text-align: center;
+    }
+    .p11 p {
+        margin: 10px 0;
+    }
+    .p11 .secret {
+        display: inline-block;
+        border-bottom: 4px double black;
+    }
+    .p11 .spaced {
+        letter-spacing: 0.5rem;
+    }
+    .p11 .dates {
+        margin-left: 40%;
+        text-align: left;
+    }
+    .p11 .enclosures {
+        text-align: left;
+        padding-left: 6em;
+        text-indent: -6em;
+    }
+    </style>
+</head>
+<body>
+  <main class="p11">
+
+    <p><span class="secret">Top Secret!</span></p>
+
+    <p class="spaced">War Diary</p>
+    <p>of the</p>
+    <p>1st Minesweeping Division</p>
+    <p>Chief: <abbr title="Korvettenkapitän">Commander</abbr> <span class="spaced">Bobsien</span></p>
+
+    <div class="dates">
+      <p>Begun: 1 November 1914</p>
+      <p>Ended: &nbsp; 14 November 1914.</p>
+    </div>
+
+    <p class="enclosures">Enclosures: 1 booklet of copies of the radio messages and<br>
+    orders.</p>
+
+  </main>
+</body>
+</html>

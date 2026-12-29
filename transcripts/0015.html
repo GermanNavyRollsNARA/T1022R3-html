@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <style>
+    :root {
+      --transcription-font-a: 'IM Fell DW Pica', serif;
+      --transcription-font-b: 'Unifraktur Cook', serif;
+    }
+    .p15 {
+        font-family: var(--transcription-font-a);
+        padding: 20px;
+        font-weight: 600;
+    }
+    .p15 p {
+        margin: 0;
+    }
+    .p15 table {
+        border-collapse: collapse;
+        width: 100%;
+        margin-bottom: 20px;
+    }
+    .p15 th {
+        font-family: var(--transcription-font-b);
+        border-top: 3px solid black;
+        border-bottom: 3px solid black;
+        padding: 5px;
+    }
+    .p15 th + th {
+        border-left: 2px solid black;
+    }
+    .p15 .small {
+        font-size: small;
+    }
+    .p15 .top {
+        display: flex;
+        gap: 60px;
+    }
+    .p15 .center {
+        text-align: center;
+        margin: 15px 0;
+    }
+    .p15 .secret {
+        border-bottom: 4px double black;
+    }
+    .p15 .underline {
+        text-decoration: underline;
+    }
+    .p15 .item {
+        padding-left: 2.5em;
+        text-indent: -2.5em;
+    }
+    .p15 .sub {
+        padding-left: 5.5em;
+        text-indent: -3em;
+    }
+    .p15 .sender {
+        margin-left: 50%;
+    }
+    .p15 .made {
+        margin: 10px 0 0 35%;
+    }
+    .p15 .signature {
+        font-family: 'Italianno';
+        font-size: 25pt;
+    }
+    /* Left/right page tabs, CSS only */
+    .p15 > input {
+        position: absolute;
+        opacity: 0;
+        width: 1px;
+    }
+    .p15 > label {
+        display: inline-block;
+        padding: 5px 15px;
+        border: 1px solid black;
+        border-radius: 6px 6px 0 0;
+        cursor: pointer;
+        margin-bottom: 15px;
+    }
+    .p15 > input:checked + label {
+        background: black;
+        color: white;
+    }
+    .p15 > input:focus-visible + label {
+        outline: 2px solid blue;
+    }
+    .p15 .side {
+        display: none;
+    }
+    #p15de-left:checked ~ .left,
+    #p15de-right:checked ~ .right {
+        display: block;
+    }
+    .p15 .right {
+        font-family: var(--transcription-font-b);
+    }
+    </style>
+</head>
+<body>
+  <main class="p15">
+
+    <input type="radio" name="p15de-side" id="p15de-left" checked>
+    <label for="p15de-left">Left page</label>
+    <input type="radio" name="p15de-side" id="p15de-right">
+    <label for="p15de-right">Right page</label>
+
+    <div class="side left">
+    <table>
+      <tr>
+        <th class="small">Datum<br>Uhrzeit</th>
+        <th class="small">Angabe des Ortes, Wind, Wetter,<br>Seegang, Beleuchtung, Sichtigkeit<br>der Luft, Mondschein usw.</th>
+        <th>Vorkommnisse</th>
+      </tr>
+    </table>
+
+    <!-- Slip on the left-hand page -->
+    <p class="top"><span>I. U-Flottille. &nbsp; Gg. 11 K.</span> <span>den 4.8.14.</span></p>
+
+    <p class="center"><span class="secret">Ganz Geheim.</span></p>
+
+    <p>folgt Op.Befehl No.1 der Hochseeflotte ( K.d.H. Gg.1201 A.1. v.3.8.14.)</p>
+
+    <p class="center underline">Ausführungsbestimmungen zum Op.Befehl No.1.</p>
+
+    <p class="item">1.) <span class="underline">Neue Verteilung der U-Boote:</span></p>
+    <p class="sub">I.Gruppe Sicherung 5.8.14. usw. II.U-Flottille (U.19-22,U.24) und U.10.Leiter Chef der II.U-Flottille.</p>
+    <p class="sub">II.Gruppe Sicherung 6.8.14. usw. II.U-Halbflottille (U.13-18) Leiter Chef der II.U-Halbflottille.</p>
+    <p class="sub">III.Gruppe Klarhalten zu Fernunternehmungen gem. Ziffer 4 des Op.Befehl No.1. I.U-Halbflottille (U.5,7-9) Leiter Chef der I.U.Halbflottille.</p>
+    <p class="item">2.) U-Bootssicherungslinie wie durch I.B.d.A. Gg.369 A.1. vom 2.8.14. befohlen.Lage der Positionen entsprechend der jeweilig verfügbaren Anzahl der Boote. Einnehmen und Verlassen derselben nach Anweisung der Leiter.</p>
+    <p class="item">3.) Im übrigen behalten die unter I.U-Flottille Gg.10 K vom 2.8.14. getroffenen Anordnungen Gültigkeit.</p>
+    <p class="sender">gez. Bauer.</p>
+    <p>An II. U-Flottille, Hamburg,Stettin, I-III.Halbflottille und alle U-Boote.</p>
+    <p class="made">gefertigt: <span class="signature">Kruppka</span></p>
+
+    </div>
+
+    <!-- Slip on the right-hand page, typed in Fraktur -->
+    <div class="side right">
+      <p class="item">8.) <span class="underline">F.T.Bestimmungen:</span> F.T.aufgerichtet, soweit Tauchbereitschaft dies gestattet. Falls F.T.aufgerichtet: Boote mit 2 F.T.Gasten dauernd, Boote mit 1 F.T.Gast von 0 h 0 m bis 0 h 45 m jeder vollen Stunde besetzt.</p>
+      <p class="item">9.) <span class="underline">Verhalten bei Nebel:</span>Bei Nebel Aufgabe durchführen.</p>
+      <p class="item">10.) Zusatz zu Ziffer 3 des Befehls des B.d.A.:<br>
+      Auf Zerstörer nur schießen, wenn Schußgelegenheit <span class="underline">völlig</span> sicher und Angriff auf wertvolleres Objekt nicht in Frage gestellt.</p>
+      <p class="center">gez. Bauer.</p>
+      <p>An Hamburg, Stettin, 1.,2.,3. U.- Halbfl. und alle U - Boote.</p>
+      <p class="made">gelesen: <span class="signature">Kruppka</span></p>
+    </div>
+
+  </main>
+</body>
+</html>
